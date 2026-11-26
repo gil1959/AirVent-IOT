@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "author": "Laboratorium Informatika UNIB - Lab 2",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "chip-bmp280",
+      "id": "bmp1",
+      "top": -40,
+      "left": -180,
+      "attrs": {
+        "temperature": "27.8",
+        "pressure": "1008.5"
+      }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -40,
+      "left": 160,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnWake",
+      "top": 160,
+      "left": -150,
+      "attrs": {
+        "color": "yellow",
+        "bounce": "0",
+        "label": "EXT0 WAKE (GPIO 15)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPullup",
+      "top": 115,
+      "left": -150,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledStatus",
+      "top": 140,
+      "left": 170,
+      "attrs": {
+        "color": "blue",
+        "label": "STATUS AKTIF (GPIO 2)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLed",
+      "top": 185,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "bmp1:VCC", "esp:3V3", "red", [] ],
+    [ "bmp1:GND", "esp:GND.1", "black", [] ],
+    [ "bmp1:SDA", "esp:D21", "blue", [] ],
+    [ "bmp1:SCL", "esp:D22", "green", [] ],
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.1", "black", [] ],
+    [ "oled1:SDA", "esp:D21", "blue", [] ],
+    [ "oled1:SCL", "esp:D22", "green", [] ],
+    [ "rPullup:1", "esp:3V3", "red", [] ],
+    [ "rPullup:2", "btnWake:1.l", "gold", [] ],
+    [ "btnWake:1.l", "esp:D15", "gold", [] ],
+    [ "btnWake:2.l", "esp:GND.2", "black", [] ],
+    [ "esp:D2", "rLed:1", "orange", [] ],
+    [ "rLed:2", "ledStatus:A", "orange", [] ],
+    [ "ledStatus:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

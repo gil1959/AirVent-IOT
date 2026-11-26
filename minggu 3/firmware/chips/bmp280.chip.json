@@ -1,0 +1,32 @@
+{
+  "name": "BMP280 (I2C 0x76)",
+  "author": "Laboratorium Informatika UNIB - Lab 2",
+  "pins": [
+    "VCC",
+    "GND",
+    "SCL",
+    "SDA"
+  ],
+  "controls": [
+    {
+      "id": "temperature",
+      "label": "Temperature (°C)",
+      "type": "range",
+      "min": -40,
+      "max": 85,
+      "step": 0.1,
+      "defaultValue": 27.8,
+      "unit": "°C"
+    },
+    {
+      "id": "pressure",
+      "label": "Pressure (hPa)",
+      "type": "range",
+      "min": 300,
+      "max": 1100,
+      "step": 0.5,
+      "defaultValue": 1008.5,
+      "unit": "hPa"
+    }
+  ]
+}
