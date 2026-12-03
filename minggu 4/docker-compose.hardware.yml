@@ -1,0 +1,10 @@
+# Override untuk ESP32 fisik di Linux / Raspberry Pi (pass-through USB).
+# Jalankan HANYA broker + gateway (tanpa simulator):
+#   docker compose -f docker-compose.yml -f docker-compose.hardware.yml up -d --build local-broker gateway-bridge
+# Prasyarat: sudo usermod -aG dialout $USER  (lalu login ulang)
+services:
+  gateway-bridge:
+    environment:
+      SERIAL_PORT: /dev/ttyUSB0
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"

@@ -1,0 +1,40 @@
+# Stack default: MODE SIMULATOR (tanpa hardware, jalan di Linux/macOS/Windows).
+#   docker compose up -d --build
+# Mode hardware (ESP32 via USB, Linux/RPi): lihat docker-compose.hardware.yml
+services:
+  local-broker:
+    image: eclipse-mosquitto:2
+    container_name: local-broker
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data   # persistence volume
+
+  simulator:
+    build: .
+    container_name: simulator
+    restart: unless-stopped
+    command: ["python", "simulated_sender.py", "--mode", "tcp", "--port", "5555"]
+    expose:
+      - "5555"
+
+  gateway-bridge:
+    build: .
+    container_name: gateway-bridge
+    restart: unless-stopped
+    depends_on:
+      - local-broker
+    environment:
+      SERIAL_PORT: "socket://simulator:5555"
+      SERIAL_BAUD: "115200"
+      MQTT_HOST: local-broker
+      MQTT_PORT: "1883"
+      MQTT_TOPIC: unib/iot/telemetry/proto
+    volumes:
+      - gateway-data:/data               # arsip CBOR + antrean SQLite
+
+volumes:
+  mosquitto-data:
+  gateway-data:

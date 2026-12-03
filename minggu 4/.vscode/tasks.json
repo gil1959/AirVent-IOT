@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Gateway (Wokwi RFC2217)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/run_wokwi_gateway.ps1"],
+      "problemMatcher": []
+    }
+  ]
+}
