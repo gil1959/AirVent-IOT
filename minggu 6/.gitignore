@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Mosquitto runtime data & logs
+mosquitto/data/*.db
+mosquitto/log/*.log
+
+# PlatformIO
+esp32_wokwi/.pio/
+esp32_wokwi/.vscode/
