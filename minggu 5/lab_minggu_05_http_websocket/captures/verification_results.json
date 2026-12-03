@@ -1,0 +1,215 @@
+{
+  "browser_used": "chromium",
+  "swagger_201": {
+    "status": 201,
+    "response": {
+      "status": "accepted",
+      "desired_pump_state": "OFF",
+      "alert": false,
+      "auto_flood_guard": false
+    }
+  },
+  "swagger_422": {
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "temp_c"
+          ],
+          "msg": "Input should be greater than or equal to -40",
+          "input": -99,
+          "ctx": {
+            "ge": -40
+          }
+        }
+      ]
+    }
+  },
+  "ws_push_on_ack_text": "ACK Diterima! Node esp32-bengkulu-01 \u2192 Pompa ON (Source: DASHBOARD, Latensi: 11.00 ms (browser RTT) / 1.07 ms (server\u2192device))",
+  "ws_push_off_ack_text": "Mengirim [WS-PUSH] OFF ke esp32-bengkulu-01 (cmd_id=dash-mwxehao9)...",
+  "c6_auto_flood_guard": {
+    "http_response": {
+      "status": "accepted",
+      "desired_pump_state": "ON",
+      "alert": true,
+      "auto_flood_guard": true
+    },
+    "dashboard_ack_text": "ACK Diterima! Node esp32-bengkulu-01 \u2192 Pompa ON (Source: AUTO_FLOOD_GUARD, Latensi: 1.65 ms (server\u2192device))"
+  },
+  "simulator_stdout_lines": [
+    "[WS CONNECT] Terhubung ke ws://127.0.0.1:8000/ws/device/esp32-bengkulu-01",
+    "[HTTP POST #1] Kode=201 Payload=111 B",
+    "[WS SEND #2] Payload=112 B",
+    "[HTTP POST #3] Kode=201 Payload=111 B",
+    "[WS-PUSH] Diterima ACTUATOR_CMD pump_state=ON source=DASHBOARD cmd_id=dash-mwxeh9xh -> Mengirim ACK",
+    "[WS SEND #4] Payload=110 B",
+    "[WS-PUSH] Diterima ACTUATOR_CMD pump_state=OFF source=DASHBOARD cmd_id=dash-mwxehao9 -> Mengirim ACK",
+    "[WS-PUSH] Diterima ACTUATOR_CMD pump_state=ON source=AUTO_FLOOD_GUARD cmd_id=f523e00f -> Mengirim ACK",
+    "[HTTP POST #5] Kode=201 Payload=110 B",
+    "[WS SEND #6] Payload=111 B",
+    "[HTTP POST #7] Kode=201 Payload=111 B",
+    "[WS SEND #8] Payload=111 B",
+    "[HTTP POST #9] Kode=201 Payload=110 B",
+    "[WS SEND #10] Payload=112 B",
+    "[HTTP POST #11] Kode=201 Payload=111 B",
+    "[WS SEND #12] Payload=112 B",
+    "[HTTP POST #13] Kode=201 Payload=112 B",
+    "[WS SEND #14] Payload=112 B",
+    "[HTTP POST #15] Kode=201 Payload=112 B",
+    "[WS SEND #16] Payload=112 B",
+    "[HTTP POST #17] Kode=201 Payload=111 B"
+  ],
+  "c6_stats_json": {
+    "window": 50,
+    "count": 19,
+    "water_level_cm": {
+      "avg": 89.92,
+      "min": 64.4,
+      "max": 165.5
+    },
+    "avg_water_level_cm": 89.92,
+    "min_water_level_cm": 64.4,
+    "max_water_level_cm": 165.5,
+    "alert_count": 1,
+    "flood_threshold_cm": 150.0,
+    "device_state": {
+      "esp32-bengkulu-01": "ON"
+    },
+    "connected_devices": []
+  },
+  "telemetry_count": 19,
+  "server_log_excerpt": [
+    "[WS-PUSH] node=esp32-bengkulu-01 pump_state=ON source=DASHBOARD cmd_id=dash-mwxeh9xh delivered=True",
+    "[WS-ACK] node=esp32-bengkulu-01 pump_state=ON source=DASHBOARD cmd_id=dash-mwxeh9xh latency=1.07 ms",
+    "[WS-PUSH] node=esp32-bengkulu-01 pump_state=OFF source=DASHBOARD cmd_id=dash-mwxehao9 delivered=True",
+    "[WS-ACK] node=esp32-bengkulu-01 pump_state=OFF source=DASHBOARD cmd_id=dash-mwxehao9 latency=1.42 ms",
+    "[WS-PUSH] node=esp32-bengkulu-01 pump_state=ON source=AUTO_FLOOD_GUARD cmd_id=f523e00f delivered=True",
+    "[WS-ACK] node=esp32-bengkulu-01 pump_state=ON source=AUTO_FLOOD_GUARD cmd_id=f523e00f latency=1.65 ms"
+  ],
+  "packet_analysis": {
+    "ws_handshake": {
+      "conn_id": 5,
+      "request_raw": "GET /ws/device/esp32-bengkulu-01 HTTP/1.1\r\nHost: 127.0.0.1:8000\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: hLTyEofB0AgmyHPpjrZuyQ==\r\nSec-WebSocket-Version: 13\r\nUser-Agent: Python/3.14 websockets/17.4",
+      "response_raw": "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: kdhsNCqXxSouiTzXzbYJ16axu2Y=\r\ndate: Thu, 26 Nov 2026 10:19:06 GMT\r\nserver: uvicorn",
+      "sec_websocket_key": "hLTyEofB0AgmyHPpjrZuyQ==",
+      "sec_websocket_accept": "kdhsNCqXxSouiTzXzbYJ16axu2Y=",
+      "expected_accept_verified": true,
+      "request_loopback_frame_bytes": 265,
+      "response_loopback_frame_bytes": 227
+    },
+    "http_post_count": 12,
+    "sim_http_post_count": 9,
+    "sim_http_post_single_segment": 1,
+    "sim_http_post_split_segments": 8,
+    "ws_telemetry_count": 8,
+    "ws_cmd_count": 3,
+    "ws_ack_count": 3,
+    "representative_http_post": {
+      "conn_id": 6,
+      "http_header_bytes": 212,
+      "payload_bytes": 112,
+      "total_app_bytes": 324,
+      "total_loopback_frame_bytes": 368,
+      "tcp_segments": 1,
+      "wire_frame_lengths": [
+        368
+      ],
+      "wire_total_bytes": 368,
+      "header_text": "POST /api/v1/telemetry HTTP/1.1\r\nHost: 127.0.0.1:8000\r\nAccept: */*\r\nAccept-Encoding: gzip, deflate\r\nConnection: keep-alive\r\nUser-Agent: python-httpx/0.28.1\r\nContent-Type: application/json\r\nContent-Length: 112",
+      "body_text": "{\"node_id\":\"esp32-bengkulu-01\",\"seq\":13,\"temp_c\":26.56,\"hum_pct\":70.73,\"water_level_cm\":85.87,\"pump_state\":\"ON\"}",
+      "json": {
+        "node_id": "esp32-bengkulu-01",
+        "seq": 13,
+        "temp_c": 26.56,
+        "hum_pct": 70.73,
+        "water_level_cm": 85.87,
+        "pump_state": "ON"
+      }
+    },
+    "example_split_http_post": {
+      "conn_id": 6,
+      "http_header_bytes": 212,
+      "payload_bytes": 111,
+      "total_app_bytes": 323,
+      "total_loopback_frame_bytes": 367,
+      "tcp_segments": 2,
+      "wire_frame_lengths": [
+        256,
+        155
+      ],
+      "wire_total_bytes": 411,
+      "header_text": "POST /api/v1/telemetry HTTP/1.1\r\nHost: 127.0.0.1:8000\r\nAccept: */*\r\nAccept-Encoding: gzip, deflate\r\nConnection: keep-alive\r\nUser-Agent: python-httpx/0.28.1\r\nContent-Type: application/json\r\nContent-Length: 111",
+      "body_text": "{\"node_id\":\"esp32-bengkulu-01\",\"seq\":1,\"temp_c\":29.36,\"hum_pct\":78.3,\"water_level_cm\":90.63,\"pump_state\":\"OFF\"}",
+      "json": {
+        "node_id": "esp32-bengkulu-01",
+        "seq": 1,
+        "temp_c": 29.36,
+        "hum_pct": 78.3,
+        "water_level_cm": 90.63,
+        "pump_state": "OFF"
+      }
+    },
+    "representative_ws_telemetry": {
+      "fin": true,
+      "opcode": 1,
+      "masked": true,
+      "mask_key_hex": "63e400a5",
+      "ws_header_bytes": 6,
+      "payload_bytes": 112,
+      "total_ws_frame_bytes": 118,
+      "total_loopback_frame_bytes": 162,
+      "text": "{\"node_id\":\"esp32-bengkulu-01\",\"seq\":2,\"temp_c\":30.08,\"hum_pct\":77.71,\"water_level_cm\":97.15,\"pump_state\":\"OFF\"}",
+      "json": {
+        "node_id": "esp32-bengkulu-01",
+        "seq": 2,
+        "temp_c": 30.08,
+        "hum_pct": 77.71,
+        "water_level_cm": 97.15,
+        "pump_state": "OFF"
+      }
+    },
+    "representative_ws_cmd": {
+      "fin": true,
+      "opcode": 1,
+      "masked": false,
+      "mask_key_hex": null,
+      "ws_header_bytes": 4,
+      "payload_bytes": 143,
+      "total_ws_frame_bytes": 147,
+      "total_loopback_frame_bytes": 191,
+      "text": "{\"type\":\"ACTUATOR_CMD\",\"node_id\":\"esp32-bengkulu-01\",\"pump_state\":\"ON\",\"source\":\"DASHBOARD\",\"cmd_id\":\"dash-mwxeh9xh\",\"ts_ms\":1795688349318.715}",
+      "json": {
+        "type": "ACTUATOR_CMD",
+        "node_id": "esp32-bengkulu-01",
+        "pump_state": "ON",
+        "source": "DASHBOARD",
+        "cmd_id": "dash-mwxeh9xh",
+        "ts_ms": 1795688349318.715
+      }
+    },
+    "representative_ws_ack": {
+      "fin": true,
+      "opcode": 1,
+      "masked": true,
+      "mask_key_hex": "d76debd1",
+      "ws_header_bytes": 8,
+      "payload_bytes": 134,
+      "total_ws_frame_bytes": 142,
+      "total_loopback_frame_bytes": 186,
+      "text": "{\"type\":\"ACK\",\"node_id\":\"esp32-bengkulu-01\",\"pump_state\":\"ON\",\"source\":\"DASHBOARD\",\"cmd_id\":\"dash-mwxeh9xh\",\"ts_ms\":1795688349318.715}",
+      "json": {
+        "type": "ACK",
+        "node_id": "esp32-bengkulu-01",
+        "pump_state": "ON",
+        "source": "DASHBOARD",
+        "cmd_id": "dash-mwxeh9xh",
+        "ts_ms": 1795688349318.715
+      }
+    }
+  },
+  "pcap_path": "C:\\Kuliah\\Semester 5\\IoT\\Minggu 5\\lab_minggu_05_http_websocket\\captures\\lab03_loopback.pcap",
+  "pcap_size_bytes": 72501
+}
