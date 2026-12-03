@@ -1,0 +1,56 @@
+======================================================================
+EKSPERIMEN 1 & SOAL C6 — UJI COAP DISCOVERY, GET, PUT, OBSERVE, BATTERY
+======================================================================
+
+--- [1] Uji Resource Discovery (/.well-known/core) ---
+[DISCOVER] GET coap://127.0.0.1:5683/.well-known/core
+[DISCOVER] Code=2.05 Content | RTT=1.81 ms
+[DISCOVER] Raw CoRE Link Format (RFC 6690):
+</.well-known/core>;ct="40",</sensor/water>;title="Water Sensor";rt="unib.sensor.water";obs="";ct="50",</actuator/siren>;title="Flood Siren Actuator";rt="unib.actuator.siren";if="core.a";ct="50",</sensor/battery>;title="Battery Monitor";rt="unib.sensor.battery";if="core.s";ct="50",<https://christian.amsuess.com/tools/aiocoap/#version-0.4.17>;rel="impl-info"
+
+[DISCOVER] Daftar Resource Terdeteksi:
+  - </.well-known/core>;ct="40"
+  - </sensor/water>;title="Water Sensor";rt="unib.sensor.water";obs="";ct="50"
+  - </actuator/siren>;title="Flood Siren Actuator";rt="unib.actuator.siren";if="core.a";ct="50"
+  - </sensor/battery>;title="Battery Monitor";rt="unib.sensor.battery";if="core.s";ct="50"
+  - <https://christian.amsuess.com/tools/aiocoap/#version-0.4.17>;rel="impl-info"
+
+--- [2] Uji GET CON vs NON pada /sensor/water ---
+[GET CON (Confirmable)] URI=coap://127.0.0.1:5683/sensor/water | Code=2.05 Content | RTT=1.60 ms | Payload={"node":"das-bengkulu-01","seq":0,"water_cm":128.4,"status":"NORMAL","ts":1796287031.34}
+[GET NON (Non-Confirmable)] URI=coap://127.0.0.1:5683/sensor/water | Code=2.05 Content | RTT=0.61 ms | Payload={"node":"das-bengkulu-01","seq":0,"water_cm":128.4,"status":"NORMAL","ts":1796287031.34}
+
+--- [3] Uji Kendali Aktuator PUT /actuator/siren (ON) ---
+[PUT] URI=coap://127.0.0.1:5683/actuator/siren | Sent='ON' | Code=2.04 Changed | RTT=2.02 ms | Response={"ok":true,"actuator":"siren","state":"ON","updated_at":1796287031.7}
+
+--- [4] Uji Mekanisme CoAP Observe RFC 7641 (3 Push Periodik @ 3 Detik) ---
+[OBSERVE] Mendaftarkan RFC 7641 Observe ke coap://127.0.0.1:5683/sensor/water (Ctrl+C untuk berhenti)...
+[OBS INIT] observe_seq=0 | Code=2.05 Content | Payload={"node":"das-bengkulu-01","seq":0,"water_cm":128.4,"status":"NORMAL","ts":1796287032.05}
+[OBS PUSH #1 @ 15:37:13] observe_seq=1 | Code=2.05 Content | Payload={"node":"das-bengkulu-01","seq":1,"water_cm":150.6,"status":"NORMAL","ts":1796287033.45}
+[OBS PUSH #2 @ 15:37:16] observe_seq=2 | Code=2.05 Content | Payload={"node":"das-bengkulu-01","seq":2,"water_cm":161.4,"status":"SIAGA_BANJIR","ts":1796287036.45}
+[OBS PUSH #3 @ 15:37:19] observe_seq=3 | Code=2.05 Content | Payload={"node":"das-bengkulu-01","seq":3,"water_cm":148.4,"status":"NORMAL","ts":1796287039.46}
+
+--- [5] Verifikasi Soal C6: Resource Baru /sensor/battery (GET & PUT low_batt_v) ---
+=== VERIFIKASI SOAL C6: RESOURCE BARU /sensor/battery ===
+[DISCOVER] GET coap://127.0.0.1:5683/.well-known/core
+[DISCOVER] Code=2.05 Content | RTT=1.67 ms
+[DISCOVER] Raw CoRE Link Format (RFC 6690):
+</.well-known/core>;ct="40",</sensor/water>;title="Water Sensor";rt="unib.sensor.water";obs="";ct="50",</actuator/siren>;title="Flood Siren Actuator";rt="unib.actuator.siren";if="core.a";ct="50",</sensor/battery>;title="Battery Monitor";rt="unib.sensor.battery";if="core.s";ct="50",<https://christian.amsuess.com/tools/aiocoap/#version-0.4.17>;rel="impl-info"
+
+[DISCOVER] Daftar Resource Terdeteksi:
+  - </.well-known/core>;ct="40"
+  - </sensor/water>;title="Water Sensor";rt="unib.sensor.water";obs="";ct="50"
+  - </actuator/siren>;title="Flood Siren Actuator";rt="unib.actuator.siren";if="core.a";ct="50"
+  - </sensor/battery>;title="Battery Monitor";rt="unib.sensor.battery";if="core.s";ct="50"
+  - <https://christian.amsuess.com/tools/aiocoap/#version-0.4.17>;rel="impl-info"
+
+1) Uji GET /sensor/battery (Kondisi Awal):
+[GET CON (Confirmable)] URI=coap://127.0.0.1:5683/sensor/battery | Code=2.05 Content | RTT=0.89 ms | Payload={"node":"das-bengkulu-01","voltage_v":3.76,"percentage":63.3,"low_batt_v":3.3,"low_batt_alert":false,"ts":1796287039.82}
+[GET NON (Non-Confirmable)] URI=coap://127.0.0.1:5683/sensor/battery | Code=2.05 Content | RTT=0.57 ms | Payload={"node":"das-bengkulu-01","voltage_v":3.76,"percentage":63.3,"low_batt_v":3.3,"low_batt_alert":false,"ts":1796287039.82}
+
+2) Uji PUT /sensor/battery (Ubah low_batt_v -> 3.85):
+[PUT] URI=coap://127.0.0.1:5683/sensor/battery | Sent='{"low_batt_v":3.85}' | Code=2.04 Changed | RTT=0.85 ms | Response={"node":"das-bengkulu-01","voltage_v":3.76,"percentage":63.3,"low_batt_v":3.85,"low_batt_alert":true,"ts":1796287039.82,"ok":true}
+
+3) Uji GET /sensor/battery (Setelah Perubahan Ambang):
+[GET CON (Confirmable)] URI=coap://127.0.0.1:5683/sensor/battery | Code=2.05 Content | RTT=0.61 ms | Payload={"node":"das-bengkulu-01","voltage_v":3.76,"percentage":63.3,"low_batt_v":3.85,"low_batt_alert":true,"ts":1796287039.82}
+[GET NON (Non-Confirmable)] URI=coap://127.0.0.1:5683/sensor/battery | Code=2.05 Content | RTT=0.67 ms | Payload={"node":"das-bengkulu-01","voltage_v":3.76,"percentage":63.3,"low_batt_v":3.85,"low_batt_alert":true,"ts":1796287039.83}
+

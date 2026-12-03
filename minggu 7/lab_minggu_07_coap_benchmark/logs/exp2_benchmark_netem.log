@@ -1,0 +1,47 @@
+
+[NETEM] Mengatur profil jaringan 'A_baseline_0loss_0ms': delay=0.0ms +- 0.0ms, loss=0.0%
+[*] Menjalankan skenario 'A_baseline_0loss_0ms' dengan N=30 sampel/protokol...
+
+=== HASIL BENCHMARK SKENARIO: A_baseline_0loss_0ms (Payload=60 B) ===
+Protokol                 | Sukses (%) |  Mean (ms) |  P50 (ms) |  P95 (ms) | AppHdr (B)
+---------------------------------------------------------------------------------------
+HTTP POST (Close)        |     100.0% |       6.00 |      4.57 |      5.11 |        185
+HTTP POST (Keep-Alive)   |     100.0% |       3.03 |      3.05 |      3.38 |        185
+MQTT QoS 0               |     100.0% |       0.28 |      0.22 |      0.47 |         32
+MQTT QoS 1               |     100.0% |       0.30 |      0.25 |      0.52 |         34
+CoAP CON                 |     100.0% |       0.57 |      0.50 |      0.78 |         18
+CoAP NON                 |     100.0% |       0.55 |      0.53 |      0.84 |         18
+[+] Data tersimpan ke: C:\Kuliah\Semester 5\IoT\Minggu 7\lab_minggu_07_coap_benchmark\benchmark_results.csv
+
+[NETEM] Mengatur profil jaringan 'B_cellular_5loss_100ms': delay=100.0ms +- 20.0ms, loss=5.0%
+[*] Menjalankan skenario 'B_cellular_5loss_100ms' dengan N=30 sampel/protokol...
+
+=== HASIL BENCHMARK SKENARIO: B_cellular_5loss_100ms (Payload=60 B) ===
+Protokol                 | Sukses (%) |  Mean (ms) |  P50 (ms) |  P95 (ms) | AppHdr (B)
+---------------------------------------------------------------------------------------
+HTTP POST (Close)        |     100.0% |     322.78 |    232.89 |   1201.96 |        185
+HTTP POST (Keep-Alive)   |     100.0% |     237.94 |    222.97 |    384.99 |        185
+MQTT QoS 0               |     100.0% |     109.44 |    110.91 |    145.56 |         32
+MQTT QoS 1               |     100.0% |     122.98 |    105.62 |    272.52 |         34
+CoAP CON                 |     100.0% |     102.86 |    103.47 |    135.19 |         18
+CoAP NON                 |      90.0% |     104.67 |    103.65 |    138.75 |         18
+[+] Data tersimpan ke: C:\Kuliah\Semester 5\IoT\Minggu 7\lab_minggu_07_coap_benchmark\benchmark_results.csv
+
+[NETEM] Mengatur profil jaringan 'C_poor_15loss_200ms': delay=200.0ms +- 50.0ms, loss=15.0%
+[*] Menjalankan skenario 'C_poor_15loss_200ms' dengan N=30 sampel/protokol...
+
+=== HASIL BENCHMARK SKENARIO: C_poor_15loss_200ms (Payload=60 B) ===
+Protokol                 | Sukses (%) |  Mean (ms) |  P50 (ms) |  P95 (ms) | AppHdr (B)
+---------------------------------------------------------------------------------------
+HTTP POST (Close)        |     100.0% |     646.73 |    454.47 |   1472.01 |        185
+HTTP POST (Keep-Alive)   |     100.0% |     503.46 |    420.02 |    902.42 |        185
+MQTT QoS 0               |      96.7% |     264.81 |    201.47 |    687.93 |         32
+MQTT QoS 1               |     100.0% |     216.26 |    184.44 |    489.21 |         34
+CoAP CON                 |      93.3% |     740.48 |    225.72 |   3515.35 |         18
+CoAP NON                 |      76.7% |     202.45 |    206.44 |    277.02 |         18
+[+] Data tersimpan ke: C:\Kuliah\Semester 5\IoT\Minggu 7\lab_minggu_07_coap_benchmark\benchmark_results.csv
+
+[NETEM RESET] Aturan netem berhasil di-reset -> delay=0.0ms, jitter=0.0ms, loss=0.0%
+
+[+] Grafik P50 vs P95 RTT disimpan ke: C:\Kuliah\Semester 5\IoT\Minggu 7\lab_minggu_07_coap_benchmark\figures\grafik_c3a_p50_vs_p95_rtt.png
+[+] Grafik Delivery Ratio (%) disimpan ke: C:\Kuliah\Semester 5\IoT\Minggu 7\lab_minggu_07_coap_benchmark\figures\grafik_c3b_delivery_ratio.png

@@ -1,0 +1,45 @@
+services:
+  http-server:
+    build: .
+    container_name: lab5_http_server
+    command: uvicorn http_server:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports:
+      - "8000:8000"
+    networks:
+      - lab5_net
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: lab5_mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    networks:
+      - lab5_net
+
+  coap-server:
+    build: .
+    container_name: lab5_coap_server
+    command: python3 coap_server.py --host 0.0.0.0 --port 5683
+    ports:
+      - "5683:5683/udp"
+    networks:
+      - lab5_net
+
+  bench-client:
+    build: .
+    container_name: lab5_bench_client
+    cap_add:
+      - NET_ADMIN
+    command: sleep infinity
+    depends_on:
+      - http-server
+      - mosquitto
+      - coap-server
+    networks:
+      - lab5_net
+
+networks:
+  lab5_net:
+    driver: bridge

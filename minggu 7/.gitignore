@@ -1,0 +1,10 @@
+# Bytecode Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Build artefak PlatformIO (tetap tersimpan di disk lokal untuk Wokwi VS Code, diabaikan oleh Git)
+wokwi_esp32_coap/.pio/
+.vscode/.browse.c_cpp.db*

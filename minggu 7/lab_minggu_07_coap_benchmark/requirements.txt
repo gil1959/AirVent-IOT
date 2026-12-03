@@ -1,0 +1,8 @@
+aiocoap>=0.4.17
+fastapi>=0.110.0
+uvicorn>=0.29.0
+httpx>=0.27.0
+paho-mqtt>=2.0.0
+matplotlib>=3.8.0
+pandas>=2.2.0
+numpy>=1.26.0
